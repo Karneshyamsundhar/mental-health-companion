@@ -4,7 +4,21 @@ A web app for talking things through with an AI companion and tracking your mood
 
 > This is a portfolio project, not a medical product. It is not a substitute for professional care. If you need help now, in India call Tele MANAS on **14416**, or find a helpline in your country at [findahelpline.com](https://findahelpline.com).
 
+**Live demo:** https://mental-health-companion-a9yd.onrender.com
+
+It runs on a free host that sleeps when idle, so the first visit can take a minute. Its data is cleared on restart, so use a throwaway account and do not enter anything personal.
+
 **Stack:** React, TypeScript, Node.js, Express, SQL (SQLite), LLM API, Recharts, Docker, GitHub Actions
+
+## Screenshots
+
+| Chat (demo mode) | Crisis guardrail |
+|---|---|
+| ![A chat conversation](docs/chat.png) | ![A crisis message answered with a safety reply and helplines](docs/crisis.png) |
+
+| Mood dashboard | Sign in |
+|---|---|
+| ![A 30-day mood trend chart, with sample data](docs/mood.png) | ![The sign-in page](docs/welcome.png) |
 
 ## Features
 
@@ -23,7 +37,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Without an API key the chat runs in demo mode with fixed replies. For AI replies, copy `.env.example` to `.env` and set `LLM_API_KEY`.
+Open the address that Vite prints. Without an API key the chat runs in demo mode with fixed replies. For AI replies, copy `.env.example` to `.env` and set `LLM_API_KEY`.
 
 With Docker:
 
@@ -33,7 +47,7 @@ docker run -p 3000:3000 -v companion-data:/app/data \
   -e ENCRYPTION_KEY="your-key-from-openssl-rand-base64-32" -e LLM_API_KEY=your-key companion
 ```
 
-In production the session cookie is only sent over HTTPS, or on `localhost`.
+Then open port 3000 in your browser. In production the session cookie is only sent over HTTPS, so put the app behind an HTTPS host.
 
 ## How the guardrails work
 
