@@ -4,9 +4,9 @@ A web app for talking things through with an AI companion and tracking your mood
 
 > This is a portfolio project, not a medical product. It is not a substitute for professional care. If you need help now, in India call Tele MANAS on **14416**, or find a helpline in your country at [findahelpline.com](https://findahelpline.com).
 
-**Live demo:** https://mental-health-companion-a9yd.onrender.com
+**Live demo:** https://mental-health-companion-app-nwqe.onrender.com
 
-It runs on a free host that sleeps when idle, so the first visit can take a minute. Its data is cleared on restart, so use a throwaway account and do not enter anything personal.
+The page opens at once. Its free server sleeps when idle, so the first action can take up to a minute. Its data is cleared on restart, so use a throwaway account and do not enter anything personal.
 
 **Stack:** React, TypeScript, Node.js, Express, SQL (SQLite), LLM API, Recharts, Docker, GitHub Actions
 

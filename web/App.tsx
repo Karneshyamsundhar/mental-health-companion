@@ -60,10 +60,7 @@ export function App() {
             now, and it will be sent as soon as the server is ready.
           </p>
         )}
-        {account === undefined && !waking && <p>Loading…</p>}
-        {(account === null || (account === undefined && waking)) && (
-          <AuthForm onSignedIn={signedIn} />
-        )}
+        {!account && <AuthForm onSignedIn={signedIn} />}
         {account && tab === 'Chat' && <Chat name={account.name} helplines={helplines} />}
         {account && tab === 'Mood' && (
           <Suspense fallback={<p>Loading…</p>}>
