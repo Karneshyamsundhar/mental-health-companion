@@ -57,7 +57,9 @@ export function AuthForm({ onSignedIn }: { onSignedIn: (account: Account) => voi
             {error}
           </p>
         )}
-        <button disabled={busy}>{registering ? 'Create account' : 'Sign in'}</button>
+        <button disabled={busy}>
+          {busy ? 'One moment…' : registering ? 'Create account' : 'Sign in'}
+        </button>
         <button
           type="button"
           className="link"

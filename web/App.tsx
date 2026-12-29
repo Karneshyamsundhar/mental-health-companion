@@ -4,6 +4,7 @@ import { AccountPage } from './AccountPage.tsx';
 import { AuthForm } from './AuthForm.tsx';
 import { Chat } from './Chat.tsx';
 import { Helplines } from './Helplines.tsx';
+import { useWaking } from './server-status.ts';
 
 // The chart library is large, so it loads only when the dashboard opens.
 const MoodDashboard = lazy(() => import('./MoodDashboard.tsx'));
@@ -16,10 +17,11 @@ export function App() {
   const [helplines, setHelplines] = useState<Helpline[]>([]);
   const [tab, setTab] = useState<Tab>('Chat');
   const help = useRef<HTMLDialogElement>(null);
+  const waking = useWaking();
 
   useEffect(() => {
     setSignedOutHandler(() => setAccount(null));
-    api.me().then(setAccount, () => setAccount(null));
+    api.me().then(setAccount, () => setAccount((current) => current ?? null));
     api.helplines().then(setHelplines, () => {});
   }, []);
 
@@ -52,8 +54,16 @@ export function App() {
       </header>
 
       <main>
-        {account === undefined && <p>Loading…</p>}
-        {account === null && <AuthForm onSignedIn={signedIn} />}
+        {waking && (
+          <p className="notice" role="status">
+            The free demo server is waking up, which can take a minute. You can fill in the form
+            now, and it will be sent as soon as the server is ready.
+          </p>
+        )}
+        {account === undefined && !waking && <p>Loading…</p>}
+        {(account === null || (account === undefined && waking)) && (
+          <AuthForm onSignedIn={signedIn} />
+        )}
         {account && tab === 'Chat' && <Chat name={account.name} helplines={helplines} />}
         {account && tab === 'Mood' && (
           <Suspense fallback={<p>Loading…</p>}>

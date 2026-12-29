@@ -1,5 +1,6 @@
 import type { Helpline } from '../server/guardrails.ts';
 import type { Message, Mood, MoodDay, SessionInfo } from '../server/store.ts';
+import { serverReady } from './server-status.ts';
 
 export type { Helpline, Message, Mood, MoodDay, SessionInfo };
 
@@ -23,6 +24,7 @@ export function setSignedOutHandler(handler: () => void): void {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  await serverReady;
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
